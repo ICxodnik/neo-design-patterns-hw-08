@@ -1,5 +1,6 @@
 import { DocNode } from '../interfaces/DocNode';
 import { DocRenderer } from '../interfaces/DocRenderer';
+import { RenderEventPublisher } from '../RenderEventPublisher';
 
 export class Section implements DocNode {
   constructor(
@@ -14,11 +15,23 @@ export class Section implements DocNode {
   }
 
   render(): string {
+    const startTime = performance.now();
     const heading = this.renderer.renderHeader(this.level, this.title);
-    let content = '';
+    let children = '';
     for (const child of this.children) {
-      content += '\n' + child.render();
+      children += '\n' + child.render();
     }
-    return `${heading}${content}`;
+    const result = `${heading}${children}`;
+    const endTime = performance.now();
+    const renderTime = endTime - startTime;
+
+    RenderEventPublisher.notify({
+      type: 'Section',
+      content: this.title,
+      level: this.level,
+      renderTime,
+    });
+
+    return result;
   }
 }

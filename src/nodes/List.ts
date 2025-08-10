@@ -1,5 +1,6 @@
 import { DocNode } from '../interfaces/DocNode';
 import { DocRenderer } from '../interfaces/DocRenderer';
+import { RenderEventPublisher } from '../RenderEventPublisher';
 
 export class List implements DocNode {
   constructor(
@@ -7,6 +8,18 @@ export class List implements DocNode {
     private renderer: DocRenderer
   ) {}
   render(): string {
-    return this.renderer.renderList(this.items);
+    const startTime = performance.now();
+    const content = this.renderer.renderList(this.items);
+    const endTime = performance.now();
+    const renderTime = endTime - startTime;
+
+    RenderEventPublisher.notify({
+      type: 'List',
+      items: this.items,
+      content,
+      renderTime,
+    });
+
+    return content;
   }
 }

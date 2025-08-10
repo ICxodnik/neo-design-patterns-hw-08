@@ -60,6 +60,7 @@ const content = createDocument(format);
 const renderer = RendererFactory.create(format);
 const result = renderer.wrapDocument(content);
 
-// TODO: Implement the main logic
-
 output ? writeFileSync(output, result) : console.log(result);
+
+summary.info();
+perf.info();
