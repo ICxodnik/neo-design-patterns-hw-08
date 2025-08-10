@@ -1,0 +1,23 @@
+{
+  "name": "composite-bridge-document",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Document generation system using Composite and Bridge patterns",
+  "author": "Nataliia Khodorova <icxodnik@gmail.com>",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "ts-node src/main.ts",
+    "build": "tsc",
+    "clean": "rimraf dist",
+    "format": "prettier --config .prettierrc.json 'src/**/*.ts' --write"
+  },
+  "dependencies": {
+    "ts-node": "^10.9.1",
+    "typescript": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "rimraf": "^5.0.0",
+    "prettier": "^3.6.2"
+  }
+}
